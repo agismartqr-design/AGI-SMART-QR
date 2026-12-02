@@ -1,0 +1,33 @@
+NAKS SALES APP — APPMINT PHONE IMPORT
+Release: 1.8.0
+
+THIS IS A REACT/VITE SOURCE PROJECT ZIP. IT IS NOT AN APK AND MUST NOT BE OPENED AS A PLAIN HTML FILE.
+
+PHONE-ONLY BUILD STEPS
+1. Download this ZIP to your Android phone.
+2. In AppMint, choose Import Source Project / ZIP-to-APK (the source-project workflow, not HTML import).
+3. Select this ZIP. The project files, including package.json and index.html, are at the ZIP root.
+4. Select the React/Vite or Node.js build option if AppMint asks for a project type.
+5. Allow AppMint to install the pinned dependencies. Internet access is required for dependency installation and the first production build.
+6. Let AppMint run: npm install, then npm run build. The production web app is generated in dist/.
+7. Do not select src/main.tsx or open the root index.html directly. Do not import a nested source-project folder; there is no nested project folder in this ZIP.
+8. Allow camera permission for IMEI scanning. If the WebView camera is unavailable, use manual IMEI entry or a paired barcode scanner.
+9. Complete AppMint's APK signing/build and install the APK.
+
+CONFIGURATION
+- The project is configured for the existing NAKS Supabase project.
+- .env.local contains only the Supabase URL and public publishable key. It does not contain a service-role or secret key.
+- Never replace the publishable key with a service-role/secret key.
+- First-time login, password reset, account validation and synchronization require internet.
+- Offline unlock works only after a successful online login and complete workspace cache on this same device. Offline access expires after seven days and requires an online sign-in to refresh.
+
+IMPORTANT TESTS BEFORE STAFF ROLLOUT
+- Test one account for each role: Admin, Manager, Team Leader and Sales Agent.
+- Test Manager → Team Leader → Sales Agent allocation and return-to-allocator.
+- Test receipt request, approval, final receipt and sold IMEI marking.
+- Test duplicate IMEI and duplicate sale protection.
+- Test offline unlock, queued operations, reconnection and server conflict reporting.
+- Test on the actual AppMint APK and target Android phones; browser preview alone is insufficient.
+
+BUILD STATUS
+The source package passed its archive integrity check and TypeScript/TSX syntax transpilation. Dependency installation timed out in the preparation environment, so a production build and APK have not been certified here. AppMint must complete dependency installation and npm run build before APK creation.

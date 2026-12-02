@@ -1,0 +1,14 @@
+{
+  "name": "NAKS SALES APP",
+  "short_name": "NAKS Sales",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14589f",
+  "theme_color": "#14589f",
+  "description": "NAKS Technologies sales, stock and inventory management.",
+  "icons": [
+    { "src": "./naks-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./naks-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
