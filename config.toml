@@ -1,0 +1,7 @@
+project_id = "uutyxuihhcjjyhccqbpv"
+
+[functions.create-staff-account]
+verify_jwt = true
+
+[functions.staff-account-action]
+verify_jwt = true
