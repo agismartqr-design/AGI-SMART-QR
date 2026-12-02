@@ -1,11 +1,41 @@
-# Migration notes
+# NAKS SALES APP — 1.8.0
 
-The NAKS Supabase project was provisioned before this ZIP and its complete base schema is not recorded in this repository. The following incremental migrations target the already-provisioned NAKS project and its existing tables, enums, policies and helper functions:
+React + TypeScript + Vite client for the NAKS Technologies inventory, stock allocation, receipts, sales, team management and offline workflow. Supabase is the authoritative backend.
 
-- `20261202140000_get_dashboard_summary.sql` — dashboard summary function.
-- `20261202143300_admin_can_create_all_staff_roles.sql` — permits active Admins to create Managers, Team Leaders and Sales Agents while preserving manager/team-leader role scope and branch/cluster assignment validation.
-- `20261202145500_enforce_receipt_customer_rules_from_app_settings.sql` — reads the Admin-controlled `sales_receipt_controls` setting and enforces required customer phone and ID values in the server-side sale finalization function.
+## Build
 
-The incremental changes were applied to the connected project `uutyxuihhcjjyhccqbpv`. The customer phone/ID enforcement was checked in the deployed function definition; anonymous execution of the public sale finalization function remains denied while authenticated execution remains granted.
+Requirements: Node.js >=22.12 and npm >=10.
 
-Do not apply these incremental migrations to a brand-new Supabase project: their dependencies (existing NAKS schema, tables, views, enums, policies, sequences and helper functions) must already exist. A complete clean-project schema baseline still needs to be exported from the existing project before this ZIP can bootstrap an independent backend.
+```bash
+npm install
+npm run typecheck
+npm run build
+```
+
+The production web bundle is written to `dist/`. Do not open the source `index.html` directly. For Android, import this ZIP through AppMint's React/Vite source-build workflow and allow it to run the production build before creating/signing the APK.
+
+## Configuration
+
+`.env.local` supplies the existing Supabase URL and public publishable key. Client builds must never contain a Supabase service-role or secret key. `.env.example` documents the required variable names.
+
+## Offline behavior
+
+- First-time authentication and workspace refresh require internet.
+- A successful online login and complete workspace refresh create an encrypted, per-device offline vault.
+- Offline unlock is password-derived, uses AES-GCM encryption, and expires after seven days.
+- Queued operations are bound to the creating profile and use stable operation IDs for server-side idempotency.
+- Only server-confirmed sales are final; rejected operations remain visible in the Sync queue for review.
+
+## Project layout
+
+- `src/main.tsx` — application UI, screens and Supabase workflows.
+- `src/offline.ts` — IndexedDB queue and encrypted offline workspace.
+- `src/styles.css` — responsive NAKS blue/gold themes and component styling.
+- `public/sw.js` — production asset/offline shell caching.
+- `supabase/migrations/` — SQL change history for the connected project.
+- `scripts/` — first-admin bootstrap and release smoke checks.
+- `docs/` — operational and security notes.
+
+## Release status
+
+See `CLEANUP_AUDIT_1.8.0.md`, `RELEASE_REQUIREMENTS.md` and `RELEASE_TEST_PLAN.md`. This source ZIP is not a certified APK. Production compilation and Android WebView/offline end-to-end tests must pass before staff-wide deployment.
